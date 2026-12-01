@@ -1,20 +1,3 @@
-"""
-tests/test_ingestion.py
-
-Tests for src/ingestion/metadata.py and src/ingestion/download.py.
-
-Design notes:
-- Every test uses pytest's `tmp_path` fixture, which gives each test
-  function its own temporary directory that's automatically cleaned up
-  afterward. This guarantees tests never touch your real data/ folder
-  and never interfere with each other.
-- Download tests use `unittest.mock` to fake the network call entirely.
-  We are NOT testing "does the internet work" or "is TLC's server up" —
-  we're testing "does OUR code do the right thing given a certain
-  response". Hitting the real network in a test suite makes tests slow,
-  flaky (fails if TLC is down or you're offline), and non-repeatable.
-"""
-
 import pytest
 from pathlib import Path
 from unittest.mock import patch, MagicMock
@@ -26,8 +9,6 @@ from src.ingestion.metadata import (
     load_metadata,
 )
 from src.ingestion.download import build_url, download_file
-
-
 # ---------------------------------------------------------------------
 # metadata.py tests
 # ---------------------------------------------------------------------
